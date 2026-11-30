@@ -920,7 +920,9 @@
 	 * View count
 	 * -------------------------------------------------------------- */
 	async function countView() {
-		if ( viewCounted || ! data.postId || ! data.ajaxUrl || ! data.viewNonce ) {
+		const postId = Number( data.postId );
+
+		if ( viewCounted || ! postId || ! data.ajaxUrl || ! data.viewNonce ) {
 			return;
 		}
 
@@ -934,7 +936,7 @@
 			const params = new URLSearchParams( {
 				action: 'novatube_count_view',
 				nonce: data.viewNonce,
-				post_id: String( data.postId ),
+				post_id: String( postId ),
 			} );
 
 			const response = await fetch( data.ajaxUrl, {
