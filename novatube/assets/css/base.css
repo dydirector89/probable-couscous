@@ -47,6 +47,10 @@
 	--nt-info-soft: rgba(130, 177, 255, 0.14);
 	--nt-star: #f5c451;
 
+	/* Motion */
+	--nt-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--nt-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
 	/* Shape */
 	--nt-radius-xs: 6px;
 	--nt-radius-sm: 8px;
@@ -827,7 +831,11 @@ th {
 	background: transparent;
 	color: var(--nt-text-2);
 	line-height: 1;
-	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.14s var(--nt-ease-out);
+}
+
+.nt-iconbtn:active {
+	transform: scale(0.97);
 }
 
 .nt-iconbtn:hover {
@@ -946,7 +954,11 @@ html[data-theme="light"] .nt-theme-toggle .icon-moon {
 	font-weight: 500;
 	line-height: 1;
 	white-space: nowrap;
-	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.14s var(--nt-ease-out);
+}
+
+.nt-chip:active {
+	transform: scale(0.97);
 }
 
 .nt-chip:hover {

@@ -25,11 +25,11 @@
 	line-height: 1;
 	white-space: nowrap;
 	user-select: none;
-	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.14s var(--nt-ease-out);
 }
 
 .nt-btn:active {
-	transform: translateY(1px);
+	transform: scale(0.97);
 }
 
 .nt-btn .icon {
@@ -580,7 +580,7 @@
 }
 
 .nt-card--interactive {
-	transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+	transition: border-color 0.2s ease, transform 0.22s var(--nt-ease-out), box-shadow 0.2s ease;
 }
 
 .nt-card--interactive:hover {
@@ -621,7 +621,7 @@
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease;
+	transition: transform 0.22s var(--nt-ease-out), opacity 0.2s ease;
 }
 
 .nt-vcard:hover .nt-vcard__img,
@@ -659,7 +659,7 @@
 	color: #111;
 	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 	transform: scale(0.9);
-	transition: transform 0.18s ease;
+	transition: transform 0.16s var(--nt-ease-out);
 }
 
 .nt-vcard__play .icon {
@@ -705,7 +705,11 @@
 	opacity: 0;
 	backdrop-filter: blur(8px);
 	-webkit-backdrop-filter: blur(8px);
-	transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+	transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.14s var(--nt-ease-out);
+}
+
+.nt-vcard__save:active {
+	transform: scale(0.92);
 }
 
 .nt-vcard:hover .nt-vcard__save,
@@ -998,13 +1002,17 @@
 	border-radius: 5px;
 	background: transparent;
 	color: var(--nt-text-3);
-	transition: color 0.12s ease, background-color 0.12s ease, transform 0.12s ease;
+	transition: color 0.12s ease, background-color 0.12s ease, transform 0.14s var(--nt-ease-out);
 }
 
 .nt-star:hover {
 	background: var(--nt-warning-soft);
 	color: var(--nt-star);
 	transform: scale(1.08);
+}
+
+.nt-star:active {
+	transform: scale(0.94);
 }
 
 .nt-star.is-filled {
@@ -1085,7 +1093,7 @@
 }
 
 .nt-dialog[open] {
-	animation: nt-dialog-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+	animation: nt-dialog-in 0.18s var(--nt-ease-out);
 }
 
 @keyframes nt-dialog-in {
@@ -1218,7 +1226,7 @@
 }
 
 .nt-drawer[open] {
-	animation: nt-drawer-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+	animation: nt-drawer-in 0.22s var(--nt-ease-out);
 }
 
 @keyframes nt-drawer-in {
@@ -1423,12 +1431,13 @@
 	opacity: 0;
 	transform: translate(-50%, 10px);
 	pointer-events: none;
-	transition: opacity 0.18s ease, transform 0.18s ease;
+	transition: opacity 0.14s ease, transform 0.14s var(--nt-ease-out);
 }
 
 .nt-toast.is-visible {
 	opacity: 1;
 	transform: translate(-50%, 0);
+	transition-duration: 0.2s;
 }
 
 /* --------------------------------------------------------------------------

@@ -85,7 +85,7 @@
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+	transition: transform 0.22s var(--nt-ease-out);
 }
 
 .nt-spotlight:hover .nt-spotlight__media {
@@ -169,7 +169,7 @@
 	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 	opacity: 0;
 	transform: translate(-50%, -50%) scale(0.9);
-	transition: opacity 0.2s ease, transform 0.2s ease;
+	transition: opacity 0.16s ease, transform 0.16s var(--nt-ease-out);
 }
 
 .nt-spotlight:hover .nt-spotlight__play {
@@ -767,7 +767,7 @@
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	transition: transform 0.35s ease, opacity 0.2s ease;
+	transition: transform 0.22s var(--nt-ease-out), opacity 0.18s ease;
 }
 
 .nt-gallery__item:hover img {
@@ -1356,7 +1356,7 @@
 	border: 1px solid var(--nt-border);
 	border-radius: var(--nt-radius-lg);
 	background: var(--nt-surface);
-	transition: border-color 0.2s ease, transform 0.2s ease;
+	transition: border-color 0.2s ease, transform 0.22s var(--nt-ease-out);
 }
 
 .nt-post-card:hover {
@@ -1375,7 +1375,7 @@
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	transition: transform 0.4s ease;
+	transition: transform 0.22s var(--nt-ease-out);
 }
 
 .nt-post-card:hover .nt-post-card__thumb img {
@@ -1762,7 +1762,50 @@
 	*::after {
 		animation-duration: 0.01ms !important;
 		animation-iteration-count: 1 !important;
-		transition-duration: 0.01ms !important;
+		/* Keep colour/opacity feedback; drop movement and layout transitions. */
+		transition-property: opacity, background-color, border-color, color !important;
+		transition-duration: 120ms !important;
+	}
+
+	.nt-vcard:hover .nt-vcard__img,
+	.nt-vcard:hover .nt-vcard__media img,
+	.nt-spotlight:hover .nt-spotlight__media,
+	.nt-gallery__item:hover img,
+	.nt-post-card:hover .nt-post-card__thumb img,
+	.nt-vcard__play span,
+	.nt-star:hover,
+	.nt-card--interactive:hover,
+	.nt-post-card:hover {
+		transform: none;
+	}
+
+	.nt-spotlight:hover .nt-spotlight__play {
+		transform: translate(-50%, -50%);
+	}
+}
+
+/* Touch devices fire hover on tap and leave it stuck; neutralise hover motion. */
+@media (hover: none), (pointer: coarse) {
+	.nt-card--interactive:hover,
+	.nt-post-card:hover {
+		transform: none;
+	}
+
+	.nt-vcard:hover .nt-vcard__img,
+	.nt-vcard:hover .nt-vcard__media img,
+	.nt-spotlight:hover .nt-spotlight__media,
+	.nt-gallery__item:hover img,
+	.nt-post-card:hover .nt-post-card__thumb img {
+		transform: none;
+	}
+
+	.nt-vcard:hover .nt-vcard__play span,
+	.nt-star:hover {
+		transform: scale(1);
+	}
+
+	.nt-spotlight:hover .nt-spotlight__play {
+		transform: translate(-50%, -50%) scale(1);
 	}
 }
 
